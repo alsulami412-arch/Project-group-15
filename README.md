@@ -7,6 +7,7 @@
 |---|---|
 | [`reliability_maraging_v3.ipynb`](reliability_maraging_v3.ipynb) | Notebook v3, saved with the outputs of a full run (about 33 min on Colab) |
 | [`results_v3/`](results_v3) | Figures (PNG, 300 dpi) and tables (CSV) written by the notebook |
+| [`dashboard/index.html`](dashboard/index.html) | Interactive dashboard of the results (single self-contained page, light/dark mode) |
 
 ## Notebook: reliability cost of designing with an ML-predicted yield strength
 
@@ -44,6 +45,10 @@
 | `fig06_worked_example.png` | Stress–strength interference and reliability vs operating pressure |
 | `fig07_robustness.png` | Sensitivity to UTS/yield ratio, pressure COV and bias in mean yield |
 | `fig08_limitation.png` | Composition-only prediction of the case steel vs the tested value |
+
+## Dashboard
+
+`dashboard/index.html` summarises the run: headline numbers, reliability vs yield-strength COV, loss of safe operating pressure, GPR calibration, parity plot (GPR / random forest), model accuracy, element importance, the marker and inverse-problem tables, and the notebook figures. Hover any chart for values. Open it in a browser after downloading the repository (it reads the figures from `results_v3/`), or through GitHub Pages if enabled.
 
 ## Running
 
