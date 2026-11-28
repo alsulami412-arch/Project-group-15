@@ -1,0 +1,15 @@
+,0
+K_CAL (all OOF),1.5843447480629462
+"K_HIGH (OOF, predicted > 1600 MPa)",2.3252964540441328
+n_high,68.0
+k_nested min,1.2532720747063297
+k_nested max,1.6233352025697647
+k_nested_high min,1.65921566656969
+k_nested_high max,2.160217654988014
+"spearman(|err|, sd)",0.3691514304295912
+mean_sd_total_MPa,98.95857270544356
+mean_sd_latent_MPa,78.01933190530954
+median_rel_sd_raw_%,5.443919166662141
+median_rel_sd_cal_%,8.625044740580373
+rel_abs_error_median_%,3.9475676538708204
+rel_abs_error_mean_%,6.891842903261976

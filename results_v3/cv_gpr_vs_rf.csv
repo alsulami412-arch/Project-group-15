@@ -1,0 +1,8 @@
+,0
+share of steels where GPR is closer than RF (%),46.794871794871796
+Wilcoxon p (GPR vs RF),0.8102001148431227
+share of steels where GPR is closer than tuned RF (%),47.43589743589743
+Wilcoxon p (GPR vs tuned RF),0.9146073092007391
+folds won by GPR vs RF (of 5),2.0
+Spearman rho of GPR and RF errors,0.7078980828300246
+Pearson r of GPR and RF errors,0.6753851902055916

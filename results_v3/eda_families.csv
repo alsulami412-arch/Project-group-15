@@ -1,0 +1,4 @@
+family,count,mean,min,max
+Intermediate Ni (5-12 wt%),112,1360.0,1006.0,1871.0
+Low-Ni (Ni < 5 wt%),116,1375.0,1016.0,1860.0
+Maraging-type (Ni > 12 wt%),84,1567.0,1006.0,2510.0
