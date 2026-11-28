@@ -48,7 +48,7 @@
 
 ## Dashboard
 
-`dashboard/index.html` summarises the run: headline numbers, reliability vs yield-strength COV, loss of safe operating pressure, GPR calibration, parity plot (GPR / random forest), model accuracy, element importance, the marker and inverse-problem tables, and the notebook figures. Hover any chart for values. Open it in a browser after downloading the repository (it reads the figures from `results_v3/`), or through GitHub Pages if enabled.
+`dashboard/index.html` summarises the run: headline numbers, reliability vs yield-strength COV, loss of safe operating pressure, GPR calibration, parity plot (GPR / random forest), model accuracy, element importance, the marker and inverse-problem tables, and the notebook figures. Hover any chart for values. Open it in a browser after downloading the repository (it reads the figures from `results_v3/`), or online at **https://alsulami412-arch.github.io/Project-group-15/dashboard/**.
 
 ## Running
 
