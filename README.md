@@ -61,7 +61,7 @@
 | `fig07_robustness.png` | Sensitivity to UTS/yield ratio, pressure COV and bias in mean yield |
 | `fig08_limitation.png` | Composition-only prediction of the case steel vs the tested value |
 
-## Dashboard
+## 📈Dashboard
 
 Compare the models, switch between GPR and random forest on the parity plot, and hover over the charts to inspect individual values. [Open the interactive model dashboard](https://alsulami412-arch.github.io/Project-group-15/dashboard/?view=models).
 
