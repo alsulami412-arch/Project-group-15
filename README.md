@@ -13,7 +13,7 @@
 | Nasser Alasmari | 201765530 |
 | Mohammad Almarhoon | 201914630 |
 
-## 📊Contents
+## 📄Contents
 
 | Open directly | Contents |
 | --- | --- |
@@ -48,7 +48,7 @@
 | Max yield COV for R ≥ 99% at 72.08 MPa (ASME) | 1.0% (about 21 MPa σ) |
 | Composition-only GPR prediction for 18Ni(300) | 1130 MPa vs about 2000 MPa typical (heat treatment is not in the features) |
 
-## Figures from the saved run
+## 📊Figures from the saved run
 
 | File | Shows |
 |---|---|
