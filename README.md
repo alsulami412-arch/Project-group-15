@@ -36,7 +36,7 @@
 3. Propagate the yield strength uncertainty through the ASME and Faupel burst pressure equations by Monte Carlo (400,000 samples). Then compute reliability, safety factor and safe operating pressure with stress–strength interference.
 4. Solve the inverse problem: how accurate must the model be to meet a given reliability target?
 
-**Key results (from this run)**
+**🗂️Key results (from this run)**
 
 | | Value |
 |---|---|
