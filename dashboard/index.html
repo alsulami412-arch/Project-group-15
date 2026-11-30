@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (new URLSearchParams(location.search).get('view') === 'models') document.documentElement.dataset.view = 'models';</script>
 <title>Project group 15 — ML-predicted yield strength & motor case reliability</title>
 <style>
 .viz-root{color-scheme:light;--surface-0:#f6f6f4;--surface-1:#ffffff;--border:#e4e3df;--grid:#ececea;--axis:#b9b8b3;
@@ -52,6 +53,10 @@ th{color:var(--text-secondary);font-weight:600}
 .gallery span{display:block;padding:6px 10px;font-size:12px;border-top:1px solid #e4e3df}
 footer{color:var(--text-secondary);font-size:12px;margin-top:20px}
 details summary{cursor:pointer;color:var(--text-secondary);font-size:12.5px;margin-top:8px}
+[data-view="models"] .case-panel{display:none}
+.model-links{display:none;gap:1.2rem;align-items:center;flex-wrap:wrap;margin:.7rem 0 0}
+[data-view="models"] .model-links{display:flex}
+.model-links a{color:var(--s1)}
 </style>
 </head>
 <body>
@@ -62,13 +67,14 @@ details summary{cursor:pointer;color:var(--text-secondary);font-size:12.5px;marg
     <h1>Reliability cost of designing with an ML-predicted yield strength</h1>
     <p class="sub">Maraging steel rocket motor case (Krishnaveni et al., 2014). GPR trained on Matbench steels (n = 312). Results from notebook v3, full run. Operating pressure for the design point: p<sub>o</sub> = 72.08 MPa (designed for R = 99%).</p>
   </div>
+  <nav class="model-links" aria-label="Project views"><a href="../results.html">Results and figures</a><a href="../results.html?view=data">Steel dataset</a></nav>
   <button class="btn" id="theme" type="button">Toggle dark mode</button>
 </header>
 
 <section class="kpis" id="kpis"></section>
 
 <div class="grid">
-  <div class="card full">
+  <div class="card full case-panel">
     <h2>Reliability at p<sub>o</sub> = 72.08 MPa vs uncertainty in yield strength</h2>
     <p class="d">Monte Carlo through the burst pressure equation. Vertical lines mark material scatter and the GPR uncertainty for the case steel.</p>
     <div class="legend" id="lg-rel"></div>
@@ -76,7 +82,7 @@ details summary{cursor:pointer;color:var(--text-secondary);font-size:12.5px;marg
     <details><summary>Marked levels</summary><div class="tbl" id="t-mark-lines"></div></details>
   </div>
 
-  <div class="card">
+  <div class="card case-panel">
     <h2>Loss of safe operating pressure (ASME)</h2>
     <p class="d">Reduction vs designing with the tested strength, for four reliability targets. Faupel gives the same relative loss.</p>
     <div class="legend" id="lg-loss"></div>
@@ -118,7 +124,7 @@ details summary{cursor:pointer;color:var(--text-secondary);font-size:12.5px;marg
     <div class="tbl" id="t-grades"></div>
   </div>
 
-  <div class="card full">
+  <div class="card full case-panel">
     <h2>Effect of each level of yield strength uncertainty</h2>
     <div class="row" id="eq-ctl">
       <button class="btn" data-eq="ASME" aria-pressed="true" type="button">ASME</button>
@@ -127,7 +133,7 @@ details summary{cursor:pointer;color:var(--text-secondary);font-size:12.5px;marg
     <div class="tbl" id="t-mark"></div>
   </div>
 
-  <div class="card full">
+  <div class="card full case-panel">
     <h2>Required model accuracy (inverse problem)</h2>
     <p class="d">Largest yield strength COV that still meets each criterion. Last column: calibrated GPR σ for the case steel divided by the allowed σ (above 1 = criterion not met).</p>
     <div class="tbl" id="t-inv"></div>
@@ -234,8 +240,46 @@ function table(id, cols, rows) {
   $(id).innerHTML = `<table><thead><tr>${cols.map(c => `<th class="${c.l ? 'l' : ''}">${c.h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(c => `<td class="${c.l ? 'l' : ''}">${c.fn ? c.fn(r) : r[c.k]}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 
+const modelView = document.documentElement.dataset.view === 'models';
+if (modelView) {
+  document.title = 'Interactive model dashboard · ISE-506 Group 15';
+  document.querySelector('h1').textContent = 'Interactive model dashboard';
+  document.querySelector('header .sub').textContent = 'Group 15 · Matbench Steels. Explore held-out predictions, model errors and interval coverage.';
+}
 let EQ = 'ASME', MODEL = 'gpr';
+function renderModelCharts() {
+  const C = D.coverage;
+  const covS = [['Raw', '--s1'], ['Nested-calibrated', '--s2'], ['Nested band-calibrated', '--s3']];
+  legend('#lg-cov', covS.map(([n, c]) => ({ n, c })).concat([{ n: 'ideal', c: '--neutral', dash: 1 }]));
+  lineChart('#c-cov', { aria: 'Coverage calibration', x: C.nominal.map(v => v * 100), xd: [40, 100], yd: [40, 100], xl: 'Nominal coverage (%)', yl: 'Observed coverage (%)', xn: 'Nominal', xu: '%', yu: '%', xd2: 0, yd2: 1, dots: true, h: 280,
+    series: covS.map(([n, c]) => ({ n, c, y: C[n].map(v => v * 100) })), ref: [{ pts: [[40, 40], [100, 100]] }],
+    bandFn: (g, xs, ys) => el('polygon', { points: C.nominal.map((v, i) => `${xs(v * 100)},${ys((v + C.band[i]) * 100)}`).concat(C.nominal.map((v, i) => `${xs(v * 100)},${ys((v - C.band[i]) * 100)}`).reverse()).join(' '), fill: css('--band') }, g) });
+
+  parity(MODEL);
+  barH('#c-mae', D.cv.slice().sort((a, b) => a.MAE - b.MAE).map(r => ({ n: r.model.replace(' (main)', ' ★'), v: r.MAE, sd: r.MAE_fold_sd, r2: r.R2, rmse: r.RMSE, c: r.model.startsWith('GPR Matérn 5/2, ARD') ? '--s1' : '--neutral' })),
+    { aria: 'MAE by model', xl: 'MAE (MPa)', lpad: 190, labels: true, tipFn: it => `MAE <b>${f(it.v, 1)}</b> ± ${f(it.sd, 1)} MPa<br>RMSE ${f(it.rmse, 1)} MPa<br>R² ${f(it.r2, 3)}` });
+  barH('#c-imp', D.imp.map(r => ({ n: r.el, v: Math.max(0, r.v), sd: r.sd, raw: r.v })), { aria: 'Element importance', xl: 'Increase in MAE (MPa)', lpad: 60, labels: true, tipFn: it => `Increase in MAE <b>${f(it.raw, 1)}</b> ± ${f(it.sd, 1)} MPa` });
+
+  table('#t-grades', [{ h: 'Grade', k: 'grade', l: 1 }, { h: 'Typical yield', fn: r => f(r.typical_yield_MPa, 0) }, { h: 'GPR mean', fn: r => f(r.GPR_mean_MPa, 0) }, { h: 'GPR σ (cal.)', fn: r => f(r.GPR_sd_cal_MPa, 0) }, { h: 'Error', fn: r => f(r.error_MPa, 0) }], D.grades);
+}
+
 function render() {
+  if (modelView) {
+    const cvRow = name => D.cv.find(row => row.model === name);
+    const indicators = [
+      ['Steel records', D.oof.y.length],
+      ['Default random forest MAE', f(cvRow('Random forest (default)').MAE, 1) + ' MPa'],
+      ['Main GPR MAE', f(cvRow('GPR Matérn 5/2, ARD (main)').MAE, 1) + ' MPa'],
+    ];
+    $('#kpis').replaceChildren(...indicators.map(([name, value]) => {
+      const card = document.createElement('div'); card.className = 'kpi';
+      const label = document.createElement('div'); label.className = 'l'; label.textContent = name;
+      const number = document.createElement('div'); number.className = 'v'; number.textContent = value;
+      card.append(label, number); return card;
+    }));
+    renderModelCharts();
+    return;
+  }
   const A = D.sweep.ASME, F = D.sweep.Faupel, mk = D.markers;
   const get = (eq, name) => mk.find(r => r.equation === eq && r.marker.startsWith(name));
   const tested = get('ASME', 'Tested'), cal = get('ASME', 'GPR calibrated σ, 18Ni'), band = get('ASME', 'GPR band-calibrated σ, 18Ni');
@@ -259,19 +303,7 @@ function render() {
   legend('#lg-loss', Rc.map(([r, c]) => ({ n: `R = ${r}%`, c })));
   lineChart('#c-loss', { aria: 'Loss of safe operating pressure', x: A.cov, xd: [0, 15], yd: [0, Math.ceil(Math.max(...A.loss['99.99']) / 10) * 10], xl: 'COV of yield strength (%)', yl: 'Reduction (%)', xn: 'COV', xu: '%', yu: '%', yd2: 1, series: Rc.map(([r, c]) => ({ n: `R = ${r}%`, c, y: A.loss[r] })), endLabels: true, rpad: 70, h: 280 });
 
-  const C = D.coverage;
-  const covS = [['Raw', '--s1'], ['Nested-calibrated', '--s2'], ['Nested band-calibrated', '--s3']];
-  legend('#lg-cov', covS.map(([n, c]) => ({ n, c })).concat([{ n: 'ideal', c: '--neutral', dash: 1 }]));
-  lineChart('#c-cov', { aria: 'Coverage calibration', x: C.nominal.map(v => v * 100), xd: [40, 100], yd: [40, 100], xl: 'Nominal coverage (%)', yl: 'Observed coverage (%)', xn: 'Nominal', xu: '%', yu: '%', xd2: 0, yd2: 1, dots: true, h: 280,
-    series: covS.map(([n, c]) => ({ n, c, y: C[n].map(v => v * 100) })), ref: [{ pts: [[40, 40], [100, 100]] }],
-    bandFn: (g, xs, ys) => el('polygon', { points: C.nominal.map((v, i) => `${xs(v * 100)},${ys((v + C.band[i]) * 100)}`).concat(C.nominal.map((v, i) => `${xs(v * 100)},${ys((v - C.band[i]) * 100)}`).reverse()).join(' '), fill: css('--band') }, g) });
-
-  parity(MODEL);
-  barH('#c-mae', D.cv.slice().sort((a, b) => a.MAE - b.MAE).map(r => ({ n: r.model.replace(' (main)', ' ★'), v: r.MAE, sd: r.MAE_fold_sd, r2: r.R2, rmse: r.RMSE, c: r.model.startsWith('GPR Matérn 5/2, ARD') ? '--s1' : '--neutral' })),
-    { aria: 'MAE by model', xl: 'MAE (MPa)', lpad: 190, labels: true, tipFn: it => `MAE <b>${f(it.v, 1)}</b> ± ${f(it.sd, 1)} MPa<br>RMSE ${f(it.rmse, 1)} MPa<br>R² ${f(it.r2, 3)}` });
-  barH('#c-imp', D.imp.map(r => ({ n: r.el, v: Math.max(0, r.v), sd: r.sd, raw: r.v })), { aria: 'Element importance', xl: 'Increase in MAE (MPa)', lpad: 60, labels: true, tipFn: it => `Increase in MAE <b>${f(it.raw, 1)}</b> ± ${f(it.sd, 1)} MPa` });
-
-  table('#t-grades', [{ h: 'Grade', k: 'grade', l: 1 }, { h: 'Typical yield', fn: r => f(r.typical_yield_MPa, 0) }, { h: 'GPR mean', fn: r => f(r.GPR_mean_MPa, 0) }, { h: 'GPR σ (cal.)', fn: r => f(r.GPR_sd_cal_MPa, 0) }, { h: 'Error', fn: r => f(r.error_MPa, 0) }], D.grades);
+  renderModelCharts();
   table('#t-mark', [{ h: 'Yield strength uncertainty', k: 'marker', l: 1 }, { h: 'COV (%)', fn: r => f(r['COV_%'], 2) }, { h: 'σ (MPa)', fn: r => f(r.sd_MPa, 0) }, { h: 'R at 72.08 MPa (%)', fn: r => f(r['R@72.08_%'], 2) },
     { h: 'Safe p<sub>o</sub>, R=99% (MPa)', fn: r => f(r['po@99%'], 2) }, { h: 'Loss (%)', fn: r => f(r['po_reduction@99%_%'], 1) }, { h: 'Safe p<sub>o</sub>, R=99.99% (MPa)', fn: r => f(r['po@99.99%'], 2) }, { h: 'Loss (%)', fn: r => f(r['po_reduction@99.99%_%'], 1) }], mk.filter(r => r.equation === EQ));
   table('#t-inv', [{ h: 'Equation', k: 'equation', l: 1 }, { h: 'Criterion', k: 'criterion', l: 1 }, { h: 'Max COV (%)', fn: r => f(r['max_COV_%'], 2) }, { h: 'Max σ (MPa)', fn: r => f(r.max_sd_MPa, 0) }, { h: 'Equivalent MAE (MPa)', fn: r => f(r.equiv_MAE_MPa, 0) },
@@ -280,7 +312,9 @@ function render() {
 
 const FIGS = [['fig01_eda', 'Yield distribution & rank correlation'], ['fig02_parity', 'Parity: GPR and RF'], ['fig03_uncertainty_calibration', 'Uncertainty calibration'], ['fig04_element_importance', 'Element importance'],
   ['fig05_main_cov_sweep', 'Main result: COV sweep'], ['fig06_worked_example', 'Worked example'], ['fig07_robustness', 'Robustness checks'], ['fig08_limitation', 'Limitation: case steel']];
-$('#gallery').innerHTML = FIGS.map(([k, n]) => `<a href="../results_v3/${k}.png" target="_blank" rel="noopener"><img src="../results_v3/${k}.png" alt="${n}"><span>${n}</span></a>`).join('');
+const modelFigures = new Set(['fig01_eda', 'fig02_parity', 'fig03_uncertainty_calibration', 'fig04_element_importance', 'fig08_limitation']);
+const visibleFigures = modelView ? FIGS.filter(([file]) => modelFigures.has(file)) : FIGS;
+$('#gallery').innerHTML = visibleFigures.map(([k, n]) => `<a href="../results_v3/${k}.png" target="_blank" rel="noopener"><img src="../results_v3/${k}.png" alt="${n}"><span>${n}</span></a>`).join('');
 
 document.querySelectorAll('#eq-ctl .btn').forEach(b => b.onclick = () => { EQ = b.dataset.eq; document.querySelectorAll('#eq-ctl .btn').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
 document.querySelectorAll('#parity-ctl .btn').forEach(b => b.onclick = () => { MODEL = b.dataset.m; document.querySelectorAll('#parity-ctl .btn').forEach(x => x.setAttribute('aria-pressed', x === b)); parity(MODEL); });
