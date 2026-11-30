@@ -1,4 +1,4 @@
-# Reliability Cost of Machine Learning Yield Strength Uncertainty in the Design of a Maraging Steel Rocket Motor Case
+# 🚀Reliability Cost of Machine Learning Yield Strength Uncertainty in the Design of a Maraging Steel Rocket Motor Case
 
 **Course:** ISE-506-01 (Adv. Reliability Engineering)
 
