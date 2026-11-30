@@ -65,6 +65,6 @@
 
 Compare the models, switch between GPR and random forest on the parity plot, and hover over the charts to inspect individual values. [Open the interactive model dashboard](https://alsulami412-arch.github.io/Project-group-15/dashboard/?view=models).
 
-## Running
+## 📥Running
 
 The tables, findings and figures are saved in the notebook and can be read immediately. To reproduce the results, choose **Runtime → Run all** in Colab. The notebook writes its results to `results_v3/` and prepares a ZIP archive at the end. [Open in Colab](https://colab.research.google.com/github/alsulami412-arch/Project-group-15/blob/main/reliability_maraging_v3.ipynb).
