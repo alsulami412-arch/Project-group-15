@@ -24,7 +24,7 @@
 | [Download the original Matbench Steels data (.json.gz)](https://ml.materialsproject.org/projects/matbench_steels.json.gz) | Original benchmark file loaded by the notebook. |
 | [Download the notebook’s parsed steel data (.csv)](https://alsulami412-arch.github.io/Project-group-15/results_v3/steels_parsed.csv) | The same records with the elemental weight percentages calculated in the notebook. |
 
-## Notebook overview
+## 🔎Notebook overview
 
 **Case study:** maraging steel rocket motor case (Krishnaveni et al., 2014). Tested yield strength 2128 MPa, UTS 2155 MPa, inner diameter 90 mm.
 
