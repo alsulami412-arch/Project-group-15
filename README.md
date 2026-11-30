@@ -26,11 +26,11 @@
 
 ## 🔎Notebook overview
 
-**Case study:** maraging steel rocket motor case (Krishnaveni et al., 2014). Tested yield strength 2128 MPa, UTS 2155 MPa, inner diameter 90 mm.
+**📋Case study:** maraging steel rocket motor case (Krishnaveni et al., 2014). Tested yield strength 2128 MPa, UTS 2155 MPa, inner diameter 90 mm.
 
-**Question:** the case was designed using a tested yield strength. Suppose the yield strength came from a machine-learning model instead. How much reliability, or safe operating pressure, would the model's uncertainty cost?
+**❓Question:** the case was designed using a tested yield strength. Suppose the yield strength came from a machine-learning model instead. How much reliability, or safe operating pressure, would the model's uncertainty cost?
 
-**Method**
+**⛕Method**
 1. Train Gaussian process regression (GPR, Matérn 5/2 with ARD) on the Matbench steels dataset (312 steels, composition → yield strength). Compare it with random forest, ridge regression and a mean predictor on the Matbench 5-fold split.
 2. Calibrate the GPR uncertainty with nested cross-validation. A separate calibration factor is fitted for steels predicted above 1600 MPa.
 3. Propagate the yield strength uncertainty through the ASME and Faupel burst pressure equations by Monte Carlo (400,000 samples). Then compute reliability, safety factor and safe operating pressure with stress–strength interference.
