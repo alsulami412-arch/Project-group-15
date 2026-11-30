@@ -1,5 +1,17 @@
-# Project group 15
- 
+# Reliability Cost of Machine Learning Yield Strength Uncertainty in the Design of a Maraging Steel Rocket Motor Case
+
+**Course:** ISE-506-01 (Adv. Reliability Engineering)
+
+**Instructor:** Dr. MOHAMED ABOUHAWWASH
+
+**Group 15**
+
+| Team member | Student ID |
+| --- | --- |
+| Mohammed Alsulami | 202612840 |
+| Bassam Alawam | 202612700 |
+| Nasser Alasmari | 201765530 |
+| Mohammad Almarhoon | 201914630 |
 
 ## Contents
 
@@ -9,7 +21,7 @@
 | [`results_v3/`](results_v3) | Figures (PNG, 300 dpi) and tables (CSV) written by the notebook |
 | [`dashboard/index.html`](dashboard/index.html) | Interactive dashboard of the results (single self-contained page, light/dark mode) |
 
-## Notebook: reliability cost of designing with an ML-predicted yield strength
+## Notebook overview
 
 **Case study:** maraging steel rocket motor case (Krishnaveni et al., 2014). Tested yield strength 2128 MPa, UTS 2155 MPa, inner diameter 90 mm.
 
