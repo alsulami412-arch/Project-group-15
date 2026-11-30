@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Materials results and figures · ISE-506 Group 15</title>
+<style>
+:root{color-scheme:light dark;--paper:#f6f6f4;--panel:#fff;--ink:#1b252b;--muted:#51616b;--line:#d4dcdd;--accent:#11635d;--tint:#edf5f2;font:16px/1.5 "Inter","Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#151a1c;--panel:#1d2427;--ink:#e8efee;--muted:#adbcbd;--line:#394448;--accent:#83d3c1;--tint:#243531}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}
+main,nav,footer{max-width:74rem;margin:auto;padding-inline:clamp(1rem,4vw,3rem)}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1.35rem;min-height:4rem;border-bottom:1px solid var(--line);font-size:.9rem}
+nav strong{margin-right:auto}a{color:var(--accent);text-underline-offset:.2em}nav a[aria-current=page]{font-weight:700;text-decoration-thickness:2px}
+header{margin:2.8rem 0 1.4rem}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.9rem,4vw,3.1rem);letter-spacing:-.04em;line-height:1.1}header p{color:var(--muted);margin-top:.7rem}
+h2{font-size:1.45rem;letter-spacing:-.025em;margin:1.8rem 0 .65rem}figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:.65rem;overflow:hidden}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1.1rem}
+figure a{display:block;text-decoration:none;color:var(--ink)}figure img{width:100%;height:auto;display:block;background:#fff;aspect-ratio:2.03;object-fit:contain}
+figcaption{border-top:1px solid var(--line);padding:.75rem .95rem}figcaption strong{display:block;font-size:1.02rem}figcaption span{display:block;color:var(--muted);font-size:.85rem;margin-top:.15rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:.65rem;overflow:hidden}
+.controls,.tools,.paging{display:flex;gap:.75rem 1.2rem;align-items:end;flex-wrap:wrap;padding:1rem 1.2rem}.controls{border-bottom:1px solid var(--line);background:var(--tint)}
+label{font-size:.82rem;font-weight:650;display:flex;flex-direction:column;gap:.3rem}select,input,button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:.35rem;padding:.4rem .6rem}
+input{max-width:100%}select{max-width:100%;width:21rem}button:enabled{cursor:pointer}button:disabled{opacity:.4}.controls a{margin-left:auto;padding:.35rem 0;font-size:.9rem}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.scroll{max-width:100%;overflow:auto}table{border-collapse:collapse;width:100%;font-size:.875rem;font-variant-numeric:tabular-nums}
+caption{font-weight:650;text-align:left;font-size:1rem;padding:.85rem 1.2rem}
+th,td{padding:.43rem .8rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{white-space:nowrap;background:var(--tint);font-weight:600}td.num{text-align:right;white-space:nowrap}
+tbody tr:hover{background:var(--tint)}.paging{align-items:center;justify-content:flex-end}.paging p{margin-right:auto;color:var(--muted);font-size:.85rem}
+footer{padding-top:2rem;padding-bottom:3rem;color:var(--muted);font-size:.85rem}section{scroll-margin-top:1rem}[hidden]{display:none!important}
+@media(max-width:38rem){nav strong{flex-basis:100%;margin-top:.6rem}nav{padding-bottom:.6rem}header{margin-top:1.7rem}select{width:100%}.controls label{width:100%}.controls a{margin:0}.controls{padding:.8rem}.paging{padding:.8rem;gap:.5rem}}
+</style>
+</head>
+<body>
+<nav aria-label="Project views">
+<strong>ISE-506 · Group 15</strong>
+<a href="results.html" id="results-link" aria-current="page">Results and figures</a>
+<a href="results.html?view=data" id="data-link">Steel dataset</a>
+<a href="dashboard/?view=models">Interactive dashboard</a>
+</nav>
+<main>
+<header><h1 id="page-title">Materials results and figures</h1><p id="intro">Figures and numerical tables from the saved Matbench Steels run.</p></header>
+<section aria-labelledby="tables-heading">
+<h2 id="tables-heading">Numerical results</h2>
+<div class="panel">
+<div class="controls">
+<label id="choice-label">Result table<select id="table-choice"></select></label>
+<label>Filter rows<input id="search" type="search" placeholder="Find a value or label" autocomplete="off"></label>
+<a id="csv-link" href="results_v3/cv_metrics.csv" download>Download full CSV</a>
+</div>
+<div class="scroll" tabindex="0" aria-label="Scrollable data table">
+<table id="preview"><caption id="caption">Cross-validated model accuracy</caption><thead></thead><tbody></tbody></table>
+</div>
+<div class="paging"><p id="status" role="status" aria-live="polite">Loading the table…</p><button type="button" id="prev" disabled>Previous</button><button type="button" id="next" disabled>Next</button></div>
+</div>
+<p class="tools" id="source-links" hidden><a href="https://ml.materialsproject.org/projects/matbench_steels.json.gz">Download original Matbench data (.json.gz)</a><a href="https://hackingmaterials.lbl.gov/matminer/dataset_summary.html#matbench-steels">Dataset documentation</a></p>
+<noscript><p>JavaScript displays the searchable table. <a href="results_v3/steels_parsed.csv">Open the full steel dataset as CSV.</a></p></noscript>
+</section>
+<section id="figures" aria-labelledby="figures-heading">
+<h2 id="figures-heading">Figures</h2>
+<div class="figures">
+<figure><a href="results_v3/fig01_eda.png"><img src="results_v3/fig01_eda.png" alt="Histogram of measured yield strengths beside rank correlations by element"><figcaption><strong>Yield-strength distribution</strong><span>Measured values and rank correlations with elemental composition.</span></figcaption></a></figure>
+<figure><a href="results_v3/fig02_parity.png"><img src="results_v3/fig02_parity.png" alt="Predicted versus measured yield strength for GPR and random forest"><figcaption><strong>Predicted and measured strength</strong><span>Each point is a held-out steel in the five-fold comparison.</span></figcaption></a></figure>
+<figure><a href="results_v3/fig03_uncertainty_calibration.png"><img loading="lazy" src="results_v3/fig03_uncertainty_calibration.png" alt="Observed interval coverage and prediction error by strength range"><figcaption><strong>Prediction interval calibration</strong><span>Observed coverage and the size of the errors in each strength band.</span></figcaption></a></figure>
+<figure><a href="results_v3/fig04_element_importance.png"><img loading="lazy" src="results_v3/fig04_element_importance.png" alt="Mean absolute error increases for individually and jointly shuffled elements"><figcaption><strong>Element importance</strong><span>How held-out error changes when composition features are shuffled.</span></figcaption></a></figure>
+<figure><a href="results_v3/fig08_limitation.png"><img loading="lazy" src="results_v3/fig08_limitation.png" alt="A composition-only prediction compared with a material test and nearby dataset values"><figcaption><strong>Limits of composition-only prediction</strong><span>A model estimate, a measured yield strength and related training samples.</span></figcaption></a></figure>
+</div></section>
+</main>
+<footer><a href="https://colab.research.google.com/github/alsulami412-arch/Project-group-15/blob/main/reliability_maraging_v3.ipynb">Open the saved notebook in Colab</a></footer>
+<script>
+'use strict';
+const entries = [
+  ['cv_metrics','Cross-validated model accuracy','Model'],
+  ['cv_fold_mae','Mean absolute error by fold (MPa)'],
+  ['cv_gpr_vs_rf','Paired model comparisons','Statistic','Value'],
+  ['cv_repeated_seeds','Cross-validation across five additional seeds'],
+  ['cv_oof_predictions','Prediction for each held-out steel'],
+  ['calibration_coverage','Observed interval coverage (fraction)','Statistic'],
+  ['calibration_nested_k','Inner-fold uncertainty calibration'],
+  ['calibration_by_strength','Calibration by strength range'],
+  ['uncertainty_calibration','Uncertainty statistics','Statistic','Value'],
+  ['errors_by_family','Errors by alloy family'],
+  ['eda_families','Yield strength by alloy family'],
+  ['eda_mean_composition','Mean elemental composition','Element'],
+  ['eda_element_ranges','Element ranges and rank correlations','Element'],
+  ['eda_element_correlation','Correlations between elements','Element'],
+  ['element_importance','Individual element importance','Element'],
+  ['element_importance_grouped','Joint importance of correlated elements'],
+  ['limitation_grades','Composition-only predictions for reference grades'],
+  ['limitation_worst_prediction','Largest GPR error and its neighbours','Record'],
+  ['limitation_contradictory_pairs','Similar compositions with different measured strengths'],
+  ['steels_parsed','Steel composition and measured yield strength'],
+];
+const get = id => document.getElementById(id);
+const datasetView = new URLSearchParams(location.search).get('view') === 'data';
+const pageSize = 20;
+const formatter = new Intl.NumberFormat('en', {maximumFractionDigits:4});
+const numeric = /^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i;
+const names = {
+  'composition':'Composition', 'yield_MPa':'Yield strength (MPa)', 'MAE':'MAE (MPa)', 'MAE_fold_sd':'Fold SD (MPa)',
+  'MedianAE':'Median absolute error (MPa)', 'MaxAE':'Maximum absolute error (MPa)', 'RMSE':'RMSE (MPa)', 'R2':'R²',
+  'fold':'Fold', 'seed':'Seed', 'n':'Records', 'GPR_MAE':'GPR MAE (MPa)', 'RF_MAE':'RF MAE (MPa)', 'y':'Measured yield (MPa)',
+  'range (MPa)':'Strength range (MPa)', 'cov95_raw':'Raw 95% coverage (fraction)', 'family':'Alloy family',
+  'perm_importance_MAE_MPa':'Increase in MAE (MPa)', 'perm_importance_sd':'Fold SD (MPa)', 'ARD_length_scale':'ARD length scale'
+};
+let tableRows = [], filteredRows = [], currentPage = 0, loading = false, requestNumber = 0;
+
+function parseCsv(text) {
+  const rows = []; let row = [], field = '', quoted = false;
+  for (let i=0; i<text.length; i++) {
+    const char=text[i];
+    if (char === '"') {
+      if (quoted && text[i+1] === '"') { field += '"'; i++; }
+      else quoted = !quoted;
+    } else if (!quoted && char === ',') { row.push(field); field=''; }
+    else if (!quoted && (char === '\n' || char === '\r')) {
+      if (char === '\r' && text[i+1] === '\n') i++;
+      row.push(field); rows.push(row); row=[]; field='';
+    } else field += char;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+function titleCell(key) {
+  return names[key] || (key.endsWith('_wt%') ? key.slice(0,-4)+' (wt%)' : key.replaceAll('_',' '));
+}
+function refreshPage() {
+  const body = get('preview').tBodies[0]; body.replaceChildren();
+  const start = currentPage * pageSize, end = Math.min(start + pageSize, filteredRows.length);
+  for (const row of filteredRows.slice(start,end)) {
+    const tr=body.insertRow();
+    for (const field of row) {
+      const td=tr.insertCell();
+      if (numeric.test(field)) {
+        const n=Number(field); td.className='num'; td.title=field;
+        td.textContent=(n!==0 && Math.abs(n)<0.0001) ? n.toExponential(2) : formatter.format(n);
+      } else td.textContent=field || '—';
+    }
+  }
+  get('prev').disabled=loading || start === 0; get('next').disabled=loading || end >= filteredRows.length;
+  if (!loading) get('status').textContent = filteredRows.length
+    ? 'Rows '+(start+1)+'–'+end+' of '+filteredRows.length+(filteredRows.length!==tableRows.length?' matching records':'')
+    : 'No matching rows.';
+}
+function filterRows() {
+  const needle=get('search').value.trim().toLowerCase();
+  filteredRows=needle ? tableRows.filter(row=>row.some(v=>v.toLowerCase().includes(needle))) : tableRows;
+  currentPage=0; refreshPage();
+}
+async function openTable(key) {
+  const item=entries.find(row=>row[0]===key), url='results_v3/'+key+'.csv', token=++requestNumber;
+  loading=true; tableRows=[]; filteredRows=[]; currentPage=0;
+  const head=get('preview').tHead; head.replaceChildren(); refreshPage();
+  get('csv-link').href=url; get('caption').textContent=item[1]; get('status').textContent='Loading the table…';get('search').value='';
+  try {
+    const response=await fetch(url);
+    if (!response.ok) throw Error('HTTP '+response.status);
+    const rows=parseCsv((await response.text()).replace(/^\uFEFF/,''));
+    if (token!==requestNumber) return;
+    const keys=rows.shift(), tr=head.insertRow();
+    keys.forEach((k,i)=>{ const th=document.createElement('th'); th.scope='col';
+      th.textContent = (i===0 && item[2]) || (i===1 && item[3]) || titleCell(k); tr.append(th); });
+    tableRows=rows; loading=false; filterRows();
+  } catch(error) {
+    if (token===requestNumber) { get('status').textContent='The preview could not load. Use Download full CSV to open the source file.'; }
+  }
+}
+for (const [key,title] of entries) get('table-choice').add(new Option(title,key));
+if (datasetView) {
+  document.title='Matbench Steels dataset · ISE-506 Group 15'; get('page-title').textContent='Matbench Steels dataset';
+  get('intro').textContent='Browse all 312 compositions and measured yield strengths. Element columns show weight percentages calculated by the notebook.';
+  get('tables-heading').textContent='Steel records';get('choice-label').hidden=true;get('figures').hidden=true;get('source-links').hidden=false;
+  get('results-link').removeAttribute('aria-current');get('data-link').setAttribute('aria-current','page');
+  get('table-choice').value='steels_parsed';
+}
+get('table-choice').addEventListener('change',ev=>openTable(ev.target.value));
+get('search').addEventListener('input',filterRows);
+get('prev').addEventListener('click',()=>{ if(currentPage>0){currentPage--;refreshPage();} });
+get('next').addEventListener('click',()=>{ if((currentPage+1)*pageSize<filteredRows.length){currentPage++;refreshPage();} });
+openTable(get('table-choice').value);
+</script>
+</body>
+</html>

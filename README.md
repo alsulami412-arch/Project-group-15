@@ -15,11 +15,14 @@
 
 ## Contents
 
-| Path | What it is |
-|---|---|
-| [`reliability_maraging_v3.ipynb`](reliability_maraging_v3.ipynb) | Notebook v3, saved with the outputs of a full run (about 33 min on Colab) |
-| [`results_v3/`](results_v3) | Figures (PNG, 300 dpi) and tables (CSV) written by the notebook |
-| [`dashboard/index.html`](dashboard/index.html) | Interactive dashboard of the results (single self-contained page, light/dark mode) |
+| Open directly | Contents |
+| --- | --- |
+| [Open the saved notebook in Colab](https://colab.research.google.com/github/alsulami412-arch/Project-group-15/blob/main/reliability_maraging_v3.ipynb) | Section findings, formatted model tables and saved figures. |
+| [View materials results and figures](https://alsulami412-arch.github.io/Project-group-15/results.html) | Model-evaluation tables with CSV downloads and figures that open at full resolution. |
+| [Launch the interactive model dashboard](https://alsulami412-arch.github.io/Project-group-15/dashboard/?view=models) | Live charts for model accuracy, prediction intervals, individual predictions and element importance. |
+| [Browse the steel dataset](https://alsulami412-arch.github.io/Project-group-15/results.html?view=data) | All 312 records, with chemical composition and measured yield strength in MPa. |
+| [Download the original Matbench Steels data (.json.gz)](https://ml.materialsproject.org/projects/matbench_steels.json.gz) | Original benchmark file loaded by the notebook. |
+| [Download the notebook’s parsed steel data (.csv)](https://alsulami412-arch.github.io/Project-group-15/results_v3/steels_parsed.csv) | The same records with the elemental weight percentages calculated in the notebook. |
 
 ## Notebook overview
 
@@ -45,7 +48,7 @@
 | Max yield COV for R ≥ 99% at 72.08 MPa (ASME) | 1.0% (about 21 MPa σ) |
 | Composition-only GPR prediction for 18Ni(300) | 1130 MPa vs about 2000 MPa typical (heat treatment is not in the features) |
 
-## Figures (`results_v3/`)
+## Figures from the saved run
 
 | File | Shows |
 |---|---|
@@ -60,8 +63,8 @@
 
 ## Dashboard
 
-`dashboard/index.html` summarises the run: headline numbers, reliability vs yield-strength COV, loss of safe operating pressure, GPR calibration, parity plot (GPR / random forest), model accuracy, element importance, the marker and inverse-problem tables, and the notebook figures. Hover any chart for values. Open it in a browser after downloading the repository (it reads the figures from `results_v3/`), or online at **https://alsulami412-arch.github.io/Project-group-15/dashboard/**.
+Compare the models, switch between GPR and random forest on the parity plot, and hover over the charts to inspect individual values. [Open the interactive model dashboard](https://alsulami412-arch.github.io/Project-group-15/dashboard/?view=models).
 
 ## Running
 
-Open the notebook in Colab (link at the top of the notebook) and choose **Runtime → Run all**. It downloads the Matbench data, writes everything to `results_v3/` and downloads a zip at the end.
+The tables, findings and figures are saved in the notebook and can be read immediately. To reproduce the results, choose **Runtime → Run all** in Colab. The notebook writes its results to `results_v3/` and prepares a ZIP archive at the end. [Open in Colab](https://colab.research.google.com/github/alsulami412-arch/Project-group-15/blob/main/reliability_maraging_v3.ipynb).
