@@ -17,8 +17,7 @@
 
 | Open directly | Contents |
 | --- | --- |
-| [Open the saved notebook in Colab](https://colab.research.google.com/github/alsulami412-arch/Project-group-15/blob/main/reliability_maraging_v3.ipynb) 
-(or) [Download the notebook (.ipynb)](https://alsulami412-arch.github.io/Project-group-15/download-notebook.html) | Section findings, formatted model tables and saved figures. |
+| [Open the saved notebook in Colab](https://colab.research.google.com/github/alsulami412-arch/Project-group-15/blob/main/reliability_maraging_v3.ipynb) (or) [Download the notebook (.ipynb)](https://alsulami412-arch.github.io/Project-group-15/download-notebook.html) | Section findings, formatted model tables and saved figures. |
 | [View materials results and figures](https://alsulami412-arch.github.io/Project-group-15/results.html) | Model-evaluation tables with CSV downloads and figures that open at full resolution. |
 | [Launch the interactive model dashboard](https://alsulami412-arch.github.io/Project-group-15/dashboard/?view=models) | Live charts for model accuracy, prediction intervals, individual predictions and element importance. |
 | [Browse the steel dataset](https://alsulami412-arch.github.io/Project-group-15/results.html?view=data) | All 312 records, with chemical composition and measured yield strength in MPa. |
